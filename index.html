@@ -97,6 +97,12 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .nav { display: none; gap: 28px; align-items: center; }
 .nav a { text-decoration: none; font-weight: 600; font-size: 15px; opacity: .85; }
 .nav a:hover { opacity: 1; color: var(--sun); }
+.path-cta {
+  margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+  background: #fff; border: 2px dashed var(--orange); border-radius: var(--radius); padding: 22px 26px;
+}
+.path-cta h3 { font-size: 22px; font-weight: 800; }
+.path-cta p { color: var(--ink-soft); font-size: 16px; margin-top: 4px; max-width: 52ch; }
 .header-cta { min-height: 42px; padding: 8px 18px; font-size: 15px; }
 @media (min-width: 900px) { .nav { display: flex; } }
 
@@ -381,6 +387,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     <nav class="nav" aria-label="Main">
       <a href="#learn">What kids learn</a>
       <a href="#teams">Teams</a>
+      <a href="parent-curriculum-overview.html">Learning Path</a>
       <a href="#coach">Coach</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -518,6 +525,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
           <p>Kids learn to listen, share the work, handle setbacks and lift up their teammates on the way to becoming that best engineer. And yes, they have a <strong>ton of fun</strong> doing it.</p>
         </div>
       </article>
+    </div>
+
+    <div class="path-cta reveal">
+      <div>
+        <h3>See the full learning path</h3>
+        <p>What your child builds and codes each year, from first robots in grade 3 to VEX V5 in middle school.</p>
+      </div>
+      <a class="btn btn-primary" href="parent-curriculum-overview.html">Learning Path →</a>
     </div>
   </div>
 </section>

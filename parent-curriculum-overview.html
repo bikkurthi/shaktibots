@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Path · Shakti Bots</title>
+<meta name="description" content="The Shakti Bots learning path: what kids build and code each year, from VEX IQ in grade 3 to VEX V5 in middle school.">
+<meta property="og:title" content="Learning Path · Shakti Bots">
+<meta property="og:description" content="What kids build and code each year, from VEX IQ in grade 3 to VEX V5 in middle school.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%2314213d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: brand navy hero, then a vertical grade staircase and two-season year strip. Matches the Shakti Bots brochure. */
+:root {
+  --bg: #ffffff; --fg: #14213d; --soft: #4b5675; --line: #e1e5ef; --tint: #f3f5fa;
+  --navy: #14213d; --on-navy: #ffffff; --on-navy-soft: #c9d2ea;
+  --accent: #e05f00; --accent-fill: #ff7a1a; --sun: #ffc93c;
+  --iq: #dcf6f1; --iq-ink: #0d6e60; --v5: #e5edff; --v5-ink: #1f3160;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1628; --fg: #eef1f8; --soft: #a9b3cc; --line: #2a3654; --tint: #16213a;
+  --navy: #1a2847; --on-navy: #ffffff; --on-navy-soft: #c9d2ea;
+  --accent: #ff944d; --accent-fill: #ff7a1a; --sun: #ffc93c;
+  --iq: #123b37; --iq-ink: #7fe3d2; --v5: #1c2a52; --v5-ink: #b9cbff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1628; --fg: #eef1f8; --soft: #a9b3cc; --line: #2a3654; --tint: #16213a;
+  --navy: #1a2847; --on-navy: #ffffff; --on-navy-soft: #c9d2ea;
+  --accent: #ff944d; --accent-fill: #ff7a1a; --sun: #ffc93c;
+  --iq: #123b37; --iq-ink: #7fe3d2; --v5: #1c2a52; --v5-ink: #b9cbff; color-scheme: dark; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; margin: 0; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { display: block; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+section { padding-block: 56px; }
+.lede { color: var(--soft); font-size: 18px; max-width: 60ch; margin-top: 12px; }
+
+.hero { background: var(--navy); color: var(--on-navy); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 56px; }
+.hero .eyebrow { color: var(--sun); }
+.hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: var(--accent-fill); }
+.hero p { color: var(--on-navy-soft); font-size: 19px; max-width: 56ch; margin-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 15px; }
+
+/* Year strip */
+.year { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.season { border: 1.5px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.season.compete { border-color: var(--accent-fill); }
+.season .months { font-weight: 700; color: var(--accent); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.season h3 { font-size: 24px; }
+.season .hours { font-family: var(--display); font-weight: 800; font-size: 20px; }
+.season ul { margin: 4px 0 0; padding-left: 18px; color: var(--soft); }
+@media (max-width: 680px) { .year { grid-template-columns: 1fr; } }
+
+/* Grade staircase */
+.stairs { display: grid; gap: 10px; margin-top: 28px; }
+.step { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start; border-bottom: 1px solid var(--line); padding-block: 14px; }
+.grade { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; }
+.grade small { display: block; font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+.grade .iq { color: var(--iq-ink); }
+.grade .v5 { color: var(--v5-ink); }
+.step h3 { font-size: 20px; }
+.step p { color: var(--soft); margin-top: 4px; }
+.step .code { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--tint); }
+.step.is-iq .code { background: var(--iq); color: var(--iq-ink); }
+.step.is-v5 .code { background: var(--v5); color: var(--v5-ink); }
+.note { margin-top: 18px; color: var(--soft); font-size: 15px; max-width: 70ch; }
+
+/* C ladder */
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 28px; }
+.rung { background: var(--tint); border-radius: 14px; padding: 18px; min-width: 0; }
+.rung b { font-family: var(--display); font-size: 18px; display: block; }
+.rung span { color: var(--soft); font-size: 15px; }
+
+/* Learn grid */
+.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 28px; margin-top: 28px; }
+.learn h3 { font-size: 19px; margin-bottom: 4px; }
+.learn p { color: var(--soft); font-size: 16px; }
+
+/* FAQ + contact */
+.faq { display: grid; gap: 18px; margin-top: 24px; max-width: 72ch; }
+.faq h3 { font-size: 18px; }
+.faq p { color: var(--soft); margin-top: 4px; }
+.contact { background: var(--navy); color: var(--on-navy); }
+.contact h2 { font-size: clamp(28px, 4vw, 40px); }
+.contact p { color: var(--on-navy-soft); margin-top: 10px; }
+.phone { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 44px); color: var(--sun); margin-top: 14px; user-select: all; }
+/* Site header (matches the home page) */
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(20,33,61,.97); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.site-header .wrap { max-width: 1140px; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-family: var(--display); font-weight: 800; font-size: 22px; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.brand em { font-style: normal; color: #ff7a1a; }
+.nav { display: none; gap: 28px; align-items: center; }
+.nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; opacity: .85; }
+.nav a:hover, .nav a[aria-current] { opacity: 1; color: var(--sun); }
+@media (min-width: 900px) { .nav { display: flex; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-primary { background: #ff7a1a; color: #fff; }
+.btn-primary:hover { background: #e05f00; }
+.btn-light { background: #fff; color: #14213d; }
+.btn-wa { background: #25d366; color: #08361b; }
+.btn-ghost { border: 2px solid currentColor; color: inherit; }
+.header-cta { min-height: 42px; padding: 8px 18px; font-size: 15px; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--on-navy-soft); text-decoration: none; font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+.back:hover { color: var(--sun); }
+.hero { margin-top: 0; padding-top: 48px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.contact .email { margin-top: 18px; }
+.contact .email a { color: #fff; font-weight: 700; }
+@media (max-width: 520px) { .contact-actions .btn { flex: 1 1 100%; } }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Shakti Bots home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff7a1a"/><path d="M36 8 18 36h12l-4 20 20-30H34z" fill="#14213d"/></svg>
+      <span>Shakti <em>Bots</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#learn">What kids learn</a>
+      <a href="index.html#teams">Teams</a>
+      <a href="parent-curriculum-overview.html" aria-current="page">Learning Path</a>
+      <a href="index.html#coach">Coach</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#contact">Enroll now</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to home</a>
+    <span class="eyebrow">Shakti Bots · Grades 3 to 8</span>
+    <h1>A learning path that <em>grows</em> with your child</h1>
+    <p>Kids join the team for their grade and move up every year. They build and code VEX IQ robots from grade 3 and move to VEX V5 in middle school. Every year adds new mechanisms and a new level of real coding.</p>
+    <div class="chips">
+      <span class="chip">VEX IQ · Grades 3–7</span>
+      <span class="chip">VEX V5 · Grades 7–8</span>
+      <span class="chip">Real C/C++ coding</span>
+      <span class="chip">Join any time</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">How a year works</span>
+    <h2 style="font-size:clamp(28px,4vw,40px)">Learn first, then compete</h2>
+    <p class="lede">Our year follows the VEX season. In spring and summer, kids learn a wide range of robot mechanisms and coding skills. In fall and winter, each team puts that knowledge together into its competition robot.</p>
+    <div class="year">
+      <div class="season">
+        <span class="months">April – September</span>
+        <h3>Learning season</h3>
+        <span class="hours">2–4 hours a week</span>
+        <ul>
+          <li>Hands-on labs: drivetrains, gears, lifts, claws, intakes, sensors</li>
+          <li>Coding every week, step by step</li>
+          <li>Engineering notebook habits</li>
+          <li>Kids explore the new game as soon as it's announced</li>
+        </ul>
+      </div>
+      <div class="season compete">
+        <span class="months">October – March</span>
+        <h3>Competition season</h3>
+        <span class="hours">Up to 6 hours a week</span>
+        <ul>
+          <li>Each team designs, builds and codes its own robot</li>
+          <li>Driver practice and autonomous programming</li>
+          <li>Local events, then qualifiers and championships</li>
+          <li>Judging interviews and teamwork with other schools</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Grade by grade</span>
+    <h2 style="font-size:clamp(28px,4vw,40px)">Six years, each one a step up</h2>
+    <div class="stairs">
+      <div class="step is-iq">
+        <div class="grade">3<small class="iq">VEX IQ</small></div>
+        <div><h3>Explorers</h3><p>Build sturdy robots, drive them, and discover how gears trade speed for strength. Code with blocks, then write first lines of text code.</p><span class="code">Block coding → first C code</span></div>
+      </div>
+      <div class="step is-iq">
+        <div class="grade">4<small class="iq">VEX IQ</small></div>
+        <div><h3>Builders</h3><p>Lifting arms, chain drives and spinning intakes. Kids learn to use sensors and write their own controller code.</p><span class="code">Decisions and loops in C</span></div>
+      </div>
+      <div class="step is-iq">
+        <div class="grade">5<small class="iq">VEX IQ</small></div>
+        <div><h3>Engineers</h3><p>Taller lifts, air-powered (pneumatic) mechanisms, and choosing between designs using test data.</p><span class="code">Functions and multitasking</span></div>
+      </div>
+      <div class="step is-iq">
+        <div class="grade">6<small class="iq">VEX IQ</small></div>
+        <div><h3>Designers</h3><p>Advanced lifts, launchers, all-direction drivetrains and AI vision. Kids lead their own design reviews.</p><span class="code">Smart control and robot "brains"</span></div>
+      </div>
+      <div class="step is-iq">
+        <div class="grade">7<small class="iq">VEX IQ or V5</small></div>
+        <div><h3>Captains or V5 Rookies</h3><p>Ready students move to VEX V5 with metal parts and bigger robots. Others spend a captain year in IQ, mentoring younger teams and preparing for V5.</p><span class="code">Real-world C++ projects</span></div>
+      </div>
+      <div class="step is-v5">
+        <div class="grade">8<small class="v5">VEX V5</small></div>
+        <div><h3>V5 Veterans</h3><p>Computer-aided design, professional coding tools, and robots that know where they are on the field. Veterans mentor the next V5 team.</p><span class="code">Advanced C/C++ and robot navigation</span></div>
+      </div>
+    </div>
+    <p class="note">Teams move up in April, when the new VEX season starts. We recommend V5 in grade 7 or 8 based on each child's readiness, and we talk it over with families first.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Coding path</span>
+    <h2 style="font-size:clamp(28px,4vw,40px)">Real C coding, at every child's pace</h2>
+    <p class="lede">Text coding is new for nearly every child, so everyone starts at the first level, whatever their grade or join date. Kids earn each level by making their robot do something real. Younger kids start with block coding and move into text when they're ready.</p>
+    <div class="ladder">
+      <div class="rung"><b>First steps</b><span>Commands, sequences and the robot's screen</span></div>
+      <div class="rung"><b>Thinking code</b><span>Variables, decisions and loops; writing driver controls</span></div>
+      <div class="rung"><b>Organized code</b><span>Functions and doing several things at once</span></div>
+      <div class="rung"><b>Smart control</b><span>Sensor feedback for precise, repeatable moves</span></div>
+      <div class="rung"><b>Engineer level</b><span>Multi-file projects, version control, robot navigation (V5)</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">What kids take away</span>
+    <h2 style="font-size:clamp(28px,4vw,40px)">More than a robot</h2>
+    <div class="learn">
+      <div><h3>Engineering thinking</h3><p>Predict, test, measure and improve. Kids learn why designs work, not only how to build them.</p></div>
+      <div><h3>Real programming</h3><p>A steady path from block coding to the C and C++ used by working engineers.</p></div>
+      <div><h3>Teamwork and leadership</h3><p>Shared roles, older kids mentoring younger ones, and working with teams from other schools.</p></div>
+      <div><h3>Communication</h3><p>Engineering notebooks and judging interviews build writing and speaking confidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Common questions</span>
+    <h2 style="font-size:clamp(28px,4vw,40px)">Good to know</h2>
+    <div class="faq">
+      <div><h3>Can my child join in the middle of the year?</h3><p>Yes. New students join their grade team and get a short catch-up program alongside it. Coding starts at the first level for everyone, so no one is behind.</p></div>
+      <div><h3>Does my child need experience?</h3><p>No. Each year's program welcomes beginners and still challenges returning students.</p></div>
+      <div><h3>How much time does it take?</h3><p>2–4 hours a week from April to September, and up to 6 hours a week from October to March, plus event days.</p></div>
+      <div><h3>When does my child move to VEX V5?</h3><p>In grade 7 or grade 8. We look at coding level, building skills and time commitment, and decide together with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Ready to start your young engineer?</h2>
+    <p>Call, text or WhatsApp Coach Bhavani:</p>
+    <a class="phone" href="tel:+15715677389" style="display:inline-block;text-decoration:none">571-567-7389</a>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="tel:+15715677389">Call</a>
+      <a class="btn btn-light" href="sms:+15715677389">Text</a>
+      <a class="btn btn-wa" href="https://wa.me/15715677389" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="index.html#teams">See open spots</a>
+    </div>
+    <p class="email">Or email <a href="mailto:shaktibots@gmail.com?subject=Shakti%20Bots%20enrollment">shaktibots@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+</body>
+</html>
