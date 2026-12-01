@@ -242,6 +242,12 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--status, var(--mint)); }
 
+.team-no {
+  display: table; margin-top: 8px;
+  color: #fff; font-weight: 800; font-size: 14px; text-decoration: none;
+  border-bottom: 2px solid rgba(255,255,255,.6); padding-bottom: 1px;
+}
+.team-no:hover { border-bottom-color: #fff; }
 .team-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
 .seats-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .seats { display: flex; gap: 6px; }
@@ -561,6 +567,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
           <div class="kit">VEX IQ · Competition team</div>
           <h3>Team Tiger</h3>
           <div class="sub">Grades 5 &amp; 6</div>
+          <a class="team-no" href="https://events.vex.com/teams/VIQRC/70107S" target="_blank" rel="noopener">VEX Team #70107S <span aria-hidden="true">↗</span></a>
           <span class="status">Team full · join the waitlist</span>
           <div class="team-emblem" aria-hidden="true"><svg><use href="#i-trophy"/></svg></div>
         </div>
@@ -617,6 +624,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
           <div class="kit">VEX IQ · Competition team</div>
           <h3>Team Owl</h3>
           <div class="sub">Grade 3</div>
+          <a class="team-no" href="https://events.vex.com/teams/VIQRC/70107S" target="_blank" rel="noopener">VEX Team #70107S <span aria-hidden="true">↗</span></a>
           <span class="status">2 spots open · starts Jan 2027</span>
           <div class="team-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l3 3h8l3-3v9a7 7 0 0 1-14 0z"/><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/><path d="m11 15 1 1.5 1-1.5"/></svg></div>
         </div>
