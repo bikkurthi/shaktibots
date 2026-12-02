@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why C/C++ · Shakti Bots</title>
+<meta name="description" content="Why Shakti Bots teaches C/C++: the language robots really speak, and the foundation kids need for a future where AI writes everyday code.">
+<meta property="og:title" content="Why C/C++ · Shakti Bots">
+<meta property="og:description" content="The language robots really speak. Why we coach kids for the future, not the present.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%2314213d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --navy: #14213d; --navy-2: #1f3160; --ink: #14213d; --ink-soft: #4b5675;
+  --paper: #ffffff; --cream: #fff8ef; --tint: #f3f5fa; --line: #e1e5ef;
+  --orange: #ff7a1a; --orange-deep: #e05f00; --sun: #ffc93c; --mint: #1fbfa8;
+  --whatsapp: #25d366;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+@media (min-width: 720px) { .wrap { padding-inline: 32px; } }
+section { padding-block: clamp(56px, 8vw, 96px); }
+.eyebrow { display: block; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-deep); margin-bottom: 14px; }
+.h2 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; max-width: 20ch; }
+.lede { margin-top: 16px; font-size: clamp(17px, 2vw, 20px); color: var(--ink-soft); max-width: 62ch; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; border: 2px solid transparent; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-primary { background: var(--orange); color: #fff; box-shadow: 0 8px 20px rgba(255,122,26,.35); }
+.btn-primary:hover { background: var(--orange-deep); }
+.btn-light { background: #fff; color: var(--navy); }
+.btn-wa { background: var(--whatsapp); color: #08361b; }
+.btn-ghost { border-color: currentColor; color: inherit; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(20,33,61,.97); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.site-header .wrap { max-width: 1140px; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 22px; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.brand em { font-style: normal; color: var(--orange); }
+.nav { display: none; gap: 22px; align-items: center; }
+.nav a { text-decoration: none; font-weight: 600; font-size: 15px; opacity: .85; }
+.nav a:hover, .nav a[aria-current] { opacity: 1; color: var(--sun); }
+@media (min-width: 960px) { .nav { display: flex; } }
+.header-cta { min-height: 42px; padding: 8px 18px; font-size: 15px; }
+
+/* Hero */
+.hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; padding-block: clamp(48px, 7vw, 96px) clamp(56px, 8vw, 104px); }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 75% 40%, #000 15%, transparent 70%); }
+.hero .wrap { position: relative; display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.2fr .8fr; } }
+.back { display: inline-flex; gap: 6px; color: #c9d2ea; text-decoration: none; font-weight: 600; font-size: 15px; margin-bottom: 20px; }
+.back:hover { color: var(--sun); }
+.hero .eyebrow { color: var(--sun); }
+.hero h1 { font-size: clamp(42px, 7vw, 80px); font-weight: 800; letter-spacing: -0.035em; }
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero p { margin-top: 20px; color: #d4dbef; font-size: clamp(18px, 2.2vw, 21px); max-width: 40ch; }
+.code-card { background: #0d1730; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 22px 22px 24px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(12px, 3.3vw, 15px); line-height: 1.7; box-shadow: 0 24px 60px rgba(0,0,0,.35); max-width: 440px; width: 100%; justify-self: center; overflow-x: auto; }
+.code-card .dots { display: flex; gap: 6px; margin-bottom: 14px; }
+.code-card .dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.code-card .dots i:nth-child(2) { background: #febc2e; }
+.code-card .dots i:nth-child(3) { background: #28c840; }
+.code-card pre { margin: 0; color: #e6ebf7; white-space: pre; }
+.c-k { color: #ff9a4a; } .c-t { color: #7fe3d2; } .c-n { color: #ffc93c; } .c-c { color: #8e9abb; } .c-f { color: #b9cbff; }
+
+/* Vision */
+.vision { background: var(--cream); }
+.vision-grid { display: grid; gap: 28px; margin-top: 8px; }
+@media (min-width: 860px) { .vision-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; } }
+.timeline { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 26px; display: grid; gap: 16px; }
+.tl-row { display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; }
+.tl-year { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--orange-deep); }
+.tl-bar { height: 14px; border-radius: 999px; background: var(--tint); position: relative; overflow: hidden; }
+.tl-bar span { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--sun)); }
+.tl-label { grid-column: 2; font-size: 15px; color: var(--ink-soft); margin-top: -8px; }
+
+/* Story */
+.story-card { display: grid; gap: 28px; background: var(--navy); color: #fff; border-radius: 28px; padding: clamp(26px, 5vw, 56px); position: relative; overflow: hidden; }
+@media (min-width: 860px) { .story-card { grid-template-columns: auto 1fr; gap: 44px; align-items: start; } }
+.story-photo { width: clamp(96px, 14vw, 140px); height: clamp(96px, 14vw, 140px); border-radius: 50%; object-fit: cover; object-position: 55% 30%; border: 4px solid var(--orange); }
+.story-card .eyebrow { color: var(--sun); }
+.story-card h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; }
+.story-card p { color: #d4dbef; font-size: clamp(17px, 1.9vw, 19px); margin-top: 16px; max-width: 62ch; }
+.story-card p strong { color: #fff; }
+.story-sign { margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--sun); }
+.loop { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.loop span { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 6px 14px; }
+.loop b { color: var(--orange); font-size: 18px; }
+
+/* Reasons */
+.reasons { margin-top: 36px; display: grid; gap: 18px; grid-template-columns: 1fr; counter-reset: r; }
+@media (min-width: 680px) { .reasons { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .reasons { grid-template-columns: repeat(3, 1fr); } }
+.reason { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; transition: transform .2s ease, box-shadow .2s ease; }
+.reason:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,33,61,.1); }
+.reason::before { counter-increment: r; content: "0" counter(r); font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--orange-deep); letter-spacing: .06em; }
+.reason h3 { font-size: 22px; font-weight: 800; }
+.reason p { color: var(--ink-soft); font-size: 16px; }
+.reason.feature { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+.reason.feature::before { color: #fff; }
+.reason.feature p { color: var(--navy); font-weight: 500; }
+@media (min-width: 1000px) { .reason.feature { grid-column: span 2; } }
+
+/* How */
+.how { background: var(--tint); }
+.steps { margin-top: 36px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step { background: #fff; border-radius: 20px; padding: 22px; border: 1px solid var(--line); }
+.step .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--display); font-weight: 800; margin-bottom: 12px; }
+.step h3 { font-size: 19px; font-weight: 800; }
+.step p { color: var(--ink-soft); font-size: 15px; margin-top: 6px; }
+.how-link { margin-top: 28px; }
+
+/* Closing */
+.closing { background: var(--navy); color: #fff; text-align: center; }
+.closing h2 { font-size: clamp(30px, 5vw, 54px); font-weight: 800; max-width: 22ch; margin: 0 auto; }
+.closing h2 em { font-style: normal; color: var(--orange); }
+.closing p { color: #c6cfe6; font-size: 18px; margin: 18px auto 0; max-width: 52ch; }
+.closing .phone { display: inline-block; margin-top: 26px; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 56px); color: var(--sun); text-decoration: none; }
+.actions { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.closing .email { margin-top: 18px; font-size: 16px; }
+.closing .email a { color: #fff; font-weight: 700; }
+@media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
+footer { background: #0d1730; color: #8e9abb; font-size: 14px; padding: 28px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .reason { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Shakti Bots home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff7a1a"/><path d="M36 8 18 36h12l-4 20 20-30H34z" fill="#14213d"/></svg>
+      <span>Shakti <em>Bots</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#learn">What kids learn</a>
+      <a href="index.html#teams">Teams</a>
+      <a href="parent-curriculum-overview.html">Learning Path</a>
+      <a href="why-c.html" aria-current="page">Why C/C++</a>
+      <a href="index.html#coach">Coach</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#contact">Enroll now</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <a class="back" href="index.html">← Back to home</a>
+      <span class="eyebrow">Why C/C++</span>
+      <h1>The language robots <em>really</em> speak.</h1>
+      <p>At Shakti Bots, kids learn C/C++, the language running underneath robots, cars, phones and the AI inside them. We're not coaching for today. We're coaching for the world our kids will build.</p>
+    </div>
+    <div class="code-card" aria-label="A small C/C++ example that drives a robot forward until it sees a wall">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre><span class="c-c">// drive until we see the wall</span>
+<span class="c-k">while</span> (Eye.<span class="c-f">objectDistance</span>(<span class="c-t">mm</span>) &gt; <span class="c-n">100</span>) {
+  LeftMotor.<span class="c-f">spin</span>(<span class="c-t">forward</span>);
+  RightMotor.<span class="c-f">spin</span>(<span class="c-t">forward</span>);
+}
+LeftMotor.<span class="c-f">stop</span>();
+RightMotor.<span class="c-f">stop</span>();
+<span class="c-c">// a real first program 🤖</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="wrap vision-grid">
+    <div>
+      <span class="eyebrow">Our vision</span>
+      <h2 class="h2">Coaching for their future, not our present</h2>
+      <p class="lede">It's natural for coaches to teach the tools they use at work today. But our students are 8, 10 and 12 years old. By the time they start their careers, today's everyday tools will have changed, and AI will be writing much of the routine code.</p>
+      <p class="lede">What will still matter is understanding how machines really work. That's what C/C++ teaches, and that's why we start there.</p>
+    </div>
+    <div class="timeline" aria-label="Timeline from today to your child's career, about 15 years away">
+      <div class="tl-row"><span class="tl-year">Today</span><div class="tl-bar"><span style="width:12%"></span></div></div>
+      <div class="tl-label">Your child is 8 to 12, building first robots</div>
+      <div class="tl-row"><span class="tl-year">+5 yrs</span><div class="tl-bar"><span style="width:45%"></span></div></div>
+      <div class="tl-label">Middle and high school: VEX V5 and real engineering</div>
+      <div class="tl-row"><span class="tl-year">+10 yrs</span><div class="tl-bar"><span style="width:75%"></span></div></div>
+      <div class="tl-label">College: designing machines and the AI that runs them</div>
+      <div class="tl-row"><span class="tl-year">+15 yrs</span><div class="tl-bar"><span style="width:100%"></span></div></div>
+      <div class="tl-label">Career: building what doesn't exist yet</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="story-card">
+      <img class="story-photo" src="images/coach-bhavani.jpg" width="140" height="140" alt="Coach Bhavani">
+      <div>
+        <span class="eyebrow">How I learned it</span>
+        <h2>I learned C at&nbsp;8. I teach it the same&nbsp;way.</h2>
+        <p>I'm a <strong>second-generation software engineer</strong>. When I was 8 years old, my dad taught me C, and he did it in a way I never forgot: <strong>he had me solve my school math with it.</strong></p>
+        <p>Whatever I was learning in class, I wrote a C program for it. I started connecting the dots between my textbooks and programming. Each one reinforced the other: I got stronger at school math, and I learned C at the same time.</p>
+        <p>That's exactly how I teach at Shakti Bots. Kids use C/C++ to work through ideas they're already learning in school, and then see those ideas come alive in a robot that responds to every line they write.</p>
+        <div class="loop" aria-label="School math leads to code, code leads to a working robot, and the robot deepens understanding of the math">
+          <span>School math</span><b>→</b><span>C/C++ code</span><b>→</b><span>A robot that moves</span><b>→</b><span>Deeper understanding</span>
+        </div>
+        <div class="story-sign">Coach Bhavani</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Six reasons</span>
+    <h2 class="h2">Why C/C++ is the right start</h2>
+    <div class="reasons">
+      <article class="reason">
+        <h3>Robots speak C/C++</h3>
+        <p>Robot brains, motor controllers and sensors run on C/C++. VEX's own text coding uses it, and so do the professional robotics systems used in industry and research. Kids learn the language their robot actually runs.</p>
+      </article>
+      <article class="reason">
+        <h3>AI is moving into the real world</h3>
+        <p>AI is leaving the data center and moving into robots, drones, cars, phones and smart devices. On those machines, memory, battery and reaction time are limited. That's where C/C++ shines.</p>
+      </article>
+      <article class="reason feature">
+        <h3>Where AI stops, understanding starts</h3>
+        <p>AI is great at writing code that has been written a thousand times before. The future won't be built from that code. New chips, custom robots and machines no one has built yet have few examples for AI to learn from. Someone has to understand the hardware, write the first code for it, and know whether it's right. We're raising those people.</p>
+      </article>
+      <article class="reason">
+        <h3>Learn once, read many</h3>
+        <p>C/C++ is the family tree many modern languages grew from. Kids who learn it first find that new languages feel familiar, because they already understand what's happening underneath.</p>
+      </article>
+      <article class="reason">
+        <h3>Precision is a habit</h3>
+        <p>C/C++ asks kids to be exact: plan before they run, name things clearly, and read error messages carefully. Those habits carry into math, science and their engineering notebooks.</p>
+      </article>
+      <article class="reason">
+        <h3>An edge on the field</h3>
+        <p>The precise autonomous runs that win matches, like steady turns and knowing exactly where the robot is on the field, are built on careful C/C++ control code.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <span class="eyebrow">How kids get there</span>
+    <h2 class="h2">One small win at a time</h2>
+    <p class="lede">No one starts with a blank screen of code. Kids climb step by step, and every step makes their robot do something real.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Start with blocks</h3><p>Drag-and-drop VEX blocks teach the logic of code before any typing.</p></div>
+      <div class="step"><div class="n">2</div><h3>First lines of C/C++</h3><p>Kids type their first real commands and watch the robot obey.</p></div>
+      <div class="step"><div class="n">3</div><h3>Code the school math</h3><p>Distances, angles, speeds and patterns from class become working code.</p></div>
+      <div class="step"><div class="n">4</div><h3>Make the robot smart</h3><p>Sensors, decisions and precise control for competition-ready robots.</p></div>
+    </div>
+    <div class="how-link"><a class="btn btn-primary" href="parent-curriculum-overview.html">See the full Learning Path →</a></div>
+  </div>
+</section>
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <h2>The language robots really speak, <em>taught the way I learned it.</em></h2>
+    <p>Starting with school math, building up to competition robots. Call, text or WhatsApp Coach Bhavani to find the right team.</p>
+    <a class="phone" href="tel:+15715677389">571-567-7389</a>
+    <div class="actions">
+      <a class="btn btn-primary" href="tel:+15715677389">Call</a>
+      <a class="btn btn-light" href="sms:+15715677389">Text</a>
+      <a class="btn btn-wa" href="https://wa.me/15715677389" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="index.html#teams">See open spots</a>
+    </div>
+    <p class="email">Or email <a href="mailto:shaktibots@gmail.com?subject=Shakti%20Bots%20enrollment">shaktibots@gmail.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Shakti Bots · Youth VEX Robotics</span>
+    <span>571-567-7389 · shaktibots@gmail.com</span>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

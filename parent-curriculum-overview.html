@@ -99,10 +99,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-family: var(--display); font-weight: 800; font-size: 22px; }
 .brand svg { width: 38px; height: 38px; flex: none; }
 .brand em { font-style: normal; color: #ff7a1a; }
-.nav { display: none; gap: 28px; align-items: center; }
+.nav { display: none; gap: 22px; align-items: center; }
 .nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; opacity: .85; }
 .nav a:hover, .nav a[aria-current] { opacity: 1; color: var(--sun); }
-@media (min-width: 900px) { .nav { display: flex; } }
+@media (min-width: 960px) { .nav { display: flex; } }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn-primary { background: #ff7a1a; color: #fff; }
@@ -133,6 +133,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
       <a href="index.html#learn">What kids learn</a>
       <a href="index.html#teams">Teams</a>
       <a href="parent-curriculum-overview.html" aria-current="page">Learning Path</a>
+      <a href="why-c.html">Why C/C++</a>
       <a href="index.html#coach">Coach</a>
       <a href="index.html#contact">Contact</a>
     </nav>
@@ -165,7 +166,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
       <div class="season">
         <span class="months">April – September</span>
         <h3>Learning season</h3>
-        <span class="hours">2–4 hours a week</span>
+        <span class="hours">1–2 hours a week</span>
         <ul>
           <li>Hands-on labs: drivetrains, gears, lifts, claws, intakes, sensors</li>
           <li>Coding every week, step by step</li>
@@ -195,11 +196,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     <div class="stairs">
       <div class="step is-iq">
         <div class="grade">3<small class="iq">VEX IQ</small></div>
-        <div><h3>Explorers</h3><p>Build sturdy robots, drive them, and discover how gears trade speed for strength. Code with blocks, then write first lines of text code.</p><span class="code">Block coding → first C code</span></div>
+        <div><h3>Explorers</h3><p>Build sturdy robots, drive them, and discover how gears trade speed for strength. Code with blocks, then write first lines of text code.</p><span class="code">Block coding → first C/C++ code</span></div>
       </div>
       <div class="step is-iq">
         <div class="grade">4<small class="iq">VEX IQ</small></div>
-        <div><h3>Builders</h3><p>Lifting arms, chain drives and spinning intakes. Kids learn to use sensors and write their own controller code.</p><span class="code">Decisions and loops in C</span></div>
+        <div><h3>Builders</h3><p>Lifting arms, chain drives and spinning intakes. Kids learn to use sensors and write their own controller code.</p><span class="code">Decisions and loops in C/C++</span></div>
       </div>
       <div class="step is-iq">
         <div class="grade">5<small class="iq">VEX IQ</small></div>
@@ -211,7 +212,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
       </div>
       <div class="step is-iq">
         <div class="grade">7<small class="iq">VEX IQ or V5</small></div>
-        <div><h3>Captains or V5 Rookies</h3><p>Ready students move to VEX V5 with metal parts and bigger robots. Others spend a captain year in IQ, mentoring younger teams and preparing for V5.</p><span class="code">Real-world C++ projects</span></div>
+        <div><h3>Captains or V5 Rookies</h3><p>Ready students move to VEX V5 with metal parts and bigger robots. Others spend a captain year in IQ, mentoring younger teams and preparing for V5.</p><span class="code">Real-world C/C++ projects</span></div>
       </div>
       <div class="step is-v5">
         <div class="grade">8<small class="v5">VEX V5</small></div>
@@ -225,7 +226,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 <section style="padding-top:0">
   <div class="wrap">
     <span class="eyebrow">Coding path</span>
-    <h2 style="font-size:clamp(28px,4vw,40px)">Real C coding, at every child's pace</h2>
+    <h2 style="font-size:clamp(28px,4vw,40px)">Real C/C++ coding, at every child's pace</h2>
     <p class="lede">Text coding is new for nearly every child, so everyone starts at the first level, whatever their grade or join date. Kids earn each level by making their robot do something real. Younger kids start with block coding and move into text when they're ready.</p>
     <div class="ladder">
       <div class="rung"><b>First steps</b><span>Commands, sequences and the robot's screen</span></div>
@@ -234,6 +235,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
       <div class="rung"><b>Smart control</b><span>Sensor feedback for precise, repeatable moves</span></div>
       <div class="rung"><b>Engineer level</b><span>Multi-file projects, version control, robot navigation (V5)</span></div>
     </div>
+    <p class="note"><a href="why-c.html" style="color:var(--accent);font-weight:700">Why we teach C/C++ →</a></p>
   </div>
 </section>
 
@@ -243,7 +245,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     <h2 style="font-size:clamp(28px,4vw,40px)">More than a robot</h2>
     <div class="learn">
       <div><h3>Engineering thinking</h3><p>Predict, test, measure and improve. Kids learn why designs work, not only how to build them.</p></div>
-      <div><h3>Real programming</h3><p>A steady path from block coding to the C and C++ used by working engineers.</p></div>
+      <div><h3>Real programming</h3><p>A steady path from block coding to the C/C++ used by working engineers.</p></div>
       <div><h3>Teamwork and leadership</h3><p>Shared roles, older kids mentoring younger ones, and working with teams from other schools.</p></div>
       <div><h3>Communication</h3><p>Engineering notebooks and judging interviews build writing and speaking confidence.</p></div>
     </div>
@@ -257,7 +259,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     <div class="faq">
       <div><h3>Can my child join in the middle of the year?</h3><p>Yes. New students join their grade team and get a short catch-up program alongside it. Coding starts at the first level for everyone, so no one is behind.</p></div>
       <div><h3>Does my child need experience?</h3><p>No. Each year's program welcomes beginners and still challenges returning students.</p></div>
-      <div><h3>How much time does it take?</h3><p>2–4 hours a week from April to September, and up to 6 hours a week from October to March, plus event days.</p></div>
+      <div><h3>How much time does it take?</h3><p>1–2 hours a week from April to September, and up to 6 hours a week from October to March, plus event days.</p></div>
       <div><h3>When does my child move to VEX V5?</h3><p>In grade 7 or grade 8. We look at coding level, building skills and time commitment, and decide together with you.</p></div>
     </div>
   </div>
