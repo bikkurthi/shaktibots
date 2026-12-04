@@ -180,6 +180,12 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 }
 .path-cta h3 { font-size: 22px; font-weight: 800; }
 .path-cta p { color: var(--ink-soft); font-size: 16px; margin-top: 4px; max-width: 52ch; }
+/* ---------- Certificate ---------- */
+.cert-strip { margin-top: 18px; display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: #fff8e1; border: 2px solid var(--sun); border-radius: var(--radius); padding: 18px 22px; }
+.cert-strip .cert-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--sun); color: var(--navy); display: grid; place-items: center; }
+.cert-strip .cert-icon svg { width: 28px; height: 28px; }
+.cert-strip h3 { font-size: 19px; font-weight: 800; }
+.cert-strip p { color: var(--ink-soft); font-size: 15.5px; margin-top: 2px; }
 /* ---------- CAD ---------- */
 .cad-card {
   margin-top: 18px; display: grid; gap: 22px; grid-template-columns: 1fr;
@@ -645,6 +651,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       </ul>
     </div>
 
+    <div class="cert-strip reveal">
+      <div class="cert-icon" aria-hidden="true"><svg><use href="#i-trophy"/></svg></div>
+      <div>
+        <h3>A graduation milestone: Carnegie Mellon Robotics Academy certification</h3>
+        <p>Students who finish middle school after at least 3 years with Shakti Bots get the opportunity to earn a prestigious CMRA student certificate.</p>
+      </div>
+    </div>
+
     <div class="path-cta reveal">
       <div>
         <h3>See the full learning path</h3>
@@ -782,7 +796,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             <li><svg><use href="#i-bus"/></svg><span>Field trips to live VEX competition events</span></li>
             <li><svg><use href="#i-star"/></svg><span>A special-interest group for curious girls</span></li>
           </ul>
-          <div class="team-cta"><a class="btn btn-primary" href="#contact">Join the troop</a></div>
+          <div class="team-cta"><a class="btn btn-primary" href="https://mygs.girlscouts.org/map;troopNumber=Troop%2070482;distanceInMiles=90;season=Current;troopAttributes=;languages=;grades=;affiliation=;type=TROOP;meetingDays=;meetingTimeStart=;meetingTimeEnd=;troopsDistanceInMiles=90" target="_blank" rel="noopener">Join the troop <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
 
