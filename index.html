@@ -180,6 +180,22 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 }
 .path-cta h3 { font-size: 22px; font-weight: 800; }
 .path-cta p { color: var(--ink-soft); font-size: 16px; margin-top: 4px; max-width: 52ch; }
+/* ---------- CAD class ---------- */
+.cad-card {
+  margin-top: 18px; display: grid; gap: 22px; grid-template-columns: 1fr;
+  background: var(--navy); color: #fff; border-radius: var(--radius); padding: clamp(24px, 4vw, 40px);
+  background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media (min-width: 900px) { .cad-card { grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; } }
+.cad-card .cad-eyebrow { display: inline-block; background: var(--sun); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.cad-card h3 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; line-height: 1.1; margin-top: 14px; letter-spacing: -0.01em; }
+.cad-card h3 em { font-style: normal; color: var(--sun); }
+.cad-card .cad-lede { color: #d4dbef; font-size: 17px; margin-top: 12px; max-width: 52ch; }
+.cad-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 16px; }
+.cad-list li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; color: #e8ecf7; }
+.cad-list svg { width: 20px; height: 20px; margin-top: 2px; color: var(--sun); }
+.cad-list b { color: #fff; }
 .header-cta { min-height: 42px; padding: 8px 18px; font-size: 15px; }
 @media (min-width: 960px) { .nav { display: flex; } }
 
@@ -612,6 +628,20 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
           <p>Kids learn to listen, share the work, handle setbacks and lift up their teammates on the way to becoming that best engineer. And yes, they have a <strong>ton of fun</strong> doing it.</p>
         </div>
       </article>
+    </div>
+
+    <div class="cad-card reveal" id="cad">
+      <div>
+        <span class="cad-eyebrow">Add-on class · Grades 6–8</span>
+        <h3>Onshape CAD: <em>design it before you build it.</em></h3>
+        <p class="cad-lede">Middle schoolers learn computer-aided design (CAD) in Onshape, a professional design tool used by real engineers. They design robot parts on screen, catch problems before a single piece is built, and turn their designs into CAD drawings for the team's engineering notebook, the record judges read at every competition.</p>
+      </div>
+      <ul class="cad-list">
+        <li><svg><use href="#i-clock"/></svg><span><b>About 1 hour a week</b> of CAD sessions, on top of team practice</span></li>
+        <li><svg><use href="#i-bot"/></svg><span><b>Design real robot parts</b> for the team's own robot</span></li>
+        <li><svg><use href="#i-trophy"/></svg><span><b>CAD drawings in the engineering notebook</b> that show judges how the team thinks</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Onshape is free for students</b> and runs in a web browser, with nothing to install</span></li>
+      </ul>
     </div>
 
     <div class="path-cta reveal">
