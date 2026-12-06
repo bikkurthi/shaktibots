@@ -378,6 +378,7 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .team.scouts { --accent: #1fa88f; }
 .team.adaptive { --accent: #5b5bd6; }
 .team.v5 { --accent: #c53a62; }
+.team.lab { --accent: #7a4fd0; }
 .team.full .status { --status: var(--rose); }
 .team.soon .status { --status: var(--sun); }
 
@@ -424,6 +425,31 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .email-row a { font-weight: 700; font-size: clamp(18px, 2.6vw, 22px); text-decoration: none; word-break: break-all; }
 .email-row a:hover { color: var(--sun); }
 
+.request-card { margin-top: 22px; background: #fff; color: var(--navy); border-radius: 26px; padding: clamp(22px, 4vw, 40px); }
+.request-card h3 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; }
+.request-card .req-lede { color: var(--ink-soft); font-size: 16px; margin-top: 6px; }
+.req-form { margin-top: 22px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .req-form { grid-template-columns: 1fr 1fr; } .req-form .full { grid-column: 1 / -1; } }
+.req-form label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+.req-form label span.opt { font-weight: 500; color: var(--ink-soft); }
+.req-form input, .req-form select, .req-form textarea {
+  font: inherit; font-size: 16px; color: var(--navy); background: var(--tint); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%;
+}
+.req-form textarea { min-height: 96px; resize: vertical; }
+.req-form input:focus, .req-form select:focus, .req-form textarea:focus { outline: none; border-color: var(--orange); background: #fff; }
+.req-choice { display: grid; gap: 10px; grid-template-columns: 1fr; border: 0; padding: 0; margin: 0; }
+@media (min-width: 520px) { .req-choice { grid-template-columns: 1fr 1fr; } }
+.req-choice legend { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.req-choice label { display: flex; align-items: center; gap: 10px; background: var(--tint); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; font-weight: 700; }
+.req-choice label:has(input:checked) { border-color: var(--orange); background: #fff4ea; }
+.req-choice input { width: 18px; height: 18px; accent-color: var(--orange); }
+.req-form .hp { position: absolute; left: -9999px; }
+.req-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.req-submit .btn { min-width: 220px; }
+.req-note { font-size: 14px; color: var(--ink-soft); }
+.req-status { font-weight: 700; }
+.req-status.ok { color: #0d7a4f; }
+.req-status.err { color: #c42a52; }
 .qr-card { background: #fff; color: var(--navy); border-radius: 26px; padding: 26px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .qr-card img { width: 100%; max-width: 230px; border-radius: 12px; }
 .qr-card h3 { font-size: 22px; font-weight: 800; }
@@ -496,7 +522,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <a href="#learn">What kids learn</a>
       <a href="#teams">Teams</a>
       <a href="parent-curriculum-overview.html">Learning Path</a>
-      <a href="why-c.html">Why C/C++</a>
+      <a href="blog/">Blog</a>
       <a href="#coach">Coach</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -773,6 +799,26 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
         </div>
       </article>
 
+      <!-- STEM + VEX IQ Lab -->
+      <article class="team lab reveal">
+        <div class="team-top">
+          <div class="kit">VEX IQ · Recreational</div>
+          <h3>STEM + VEX IQ Lab</h3>
+          <div class="sub">Fun, hands-on and non-competitive</div>
+          <span class="status">Now enrolling · ask for the schedule</span>
+          <div class="team-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></div>
+        </div>
+        <div class="team-body">
+          <ul class="details">
+            <li><svg><use href="#i-star"/></svg><span><b>Custom curriculum</b> designed by Coach Bhavani</span></li>
+            <li><svg><use href="#i-check"/></svg><span>A blend of <b>science, math and robotics</b></span></li>
+            <li><svg><use href="#i-bot"/></svg><span><b>No competitions</b>, just building, coding and discovering</span></li>
+            <li><svg><use href="#i-check"/></svg><span>A fun, easy first step into robotics</span></li>
+          </ul>
+          <div class="team-cta"><a class="btn btn-primary" href="#request">Book a free trial</a></div>
+        </div>
+      </article>
+
       <!-- Girl Scout Troop -->
       <article class="team scouts reveal">
         <div class="team-top">
@@ -901,8 +947,61 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       </div>
     </div>
 
+    <div class="request-card reveal" id="request">
+      <h3>Book a free trial session</h3>
+      <p class="req-lede">Short on time? Leave your details and Coach Bhavani will get back to you.</p>
+      <form class="req-form" id="req-form" action="https://formsubmit.co/shaktibots@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Shakti Bots request from the website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://shaktibots.com/?sent=1#request">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset class="req-choice full">
+          <legend>I'd like to</legend>
+          <label><input type="radio" name="Request" value="Book a free trial session" checked> Book a free trial session</label>
+          <label><input type="radio" name="Request" value="Get the schedule and details"> Get the schedule &amp; details</label>
+        </fieldset>
+
+        <label>Parent name
+          <input type="text" name="Parent name" autocomplete="name" required>
+        </label>
+        <label>Phone
+          <input type="tel" name="Phone" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label><span>Email <span class="opt">(optional)</span></span>
+          <input type="email" name="Email" autocomplete="email">
+        </label>
+        <label>Child's grade
+          <select name="Grade" required>
+            <option value="" selected disabled>Choose a grade</option>
+            <option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option>
+            <option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9+</option>
+          </select>
+        </label>
+        <label class="full">Interested in
+          <select name="Interested in">
+            <option>Not sure yet, help me choose</option>
+            <option>STEM + VEX IQ Lab (recreational)</option>
+            <option>Competition team (VEX IQ)</option>
+            <option>Girl Scout Troop (VEX GO)</option>
+            <option>Adaptive Sporting Team</option>
+            <option>V5 Team (2028)</option>
+          </select>
+        </label>
+        <label class="full"><span>Anything else? <span class="opt">(optional)</span></span>
+          <textarea name="Message" placeholder="Best time to reach you, questions, your child's interests..."></textarea>
+        </label>
+        <div class="req-submit full">
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <span class="req-status" id="req-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="req-note full">Prefer to talk now? Call, text or WhatsApp 571-567-7389.</p>
+      </form>
+    </div>
+
     <div class="steps">
-      <div class="step"><span><b>Reach out</b>Call, text, WhatsApp or email.</span></div>
+      <div class="step"><span><b>Reach out</b>Call, text, WhatsApp or send the form.</span></div>
       <div class="step"><span><b>Find the fit</b>We match your child to the right team.</span></div>
       <div class="step"><span><b>Start building</b>Your young engineer joins the crew!</span></div>
     </div>
@@ -914,7 +1013,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Shakti Bots · Youth VEX Robotics · Ashburn, VA (Loudoun County)</span>
-    <span>571-567-7389 · shaktibots@gmail.com</span>
+    <span><a href="blog/" style="color:#fff;font-weight:700">Blog</a> · 571-567-7389 · shaktibots@gmail.com</span>
   </div>
 </footer>
 
@@ -934,6 +1033,28 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     }, { threshold: 0.12 });
     els.forEach(function (e) { io.observe(e); });
   })();
+</script>
+<script>
+(function () {
+  var form = document.getElementById('req-form');
+  var status = document.getElementById('req-status');
+  if (!form) return;
+  if (/[?&]sent=1/.test(location.search)) { status.textContent = 'Thank you! Coach Bhavani will be in touch soon.'; status.className = 'req-status ok'; }
+  if (!window.fetch || !window.FormData) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; status.className = 'req-status'; status.textContent = 'Sending...';
+    fetch('https://formsubmit.co/ajax/shaktibots@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'failed'); }); })
+      .then(function () {
+        form.reset(); status.className = 'req-status ok'; status.textContent = 'Thank you! Coach Bhavani will be in touch soon.';
+        if (window.dataLayer) window.dataLayer.push({ event: 'trial_request' });
+      })
+      .catch(function () { status.className = 'req-status err'; status.textContent = 'Sorry, that did not send. Please call or text 571-567-7389.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
 </script>
 </body>
 </html>
