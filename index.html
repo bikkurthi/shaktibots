@@ -76,7 +76,16 @@
       "C/C++",
       "Electronics",
       "Computer science"
-    ]
+    ],
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "name": "STEM.org Certified Master Trainer",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "STEM.org Educational Research"
+      },
+      "url": "https://stem.org/blockchain/900002498/"
+    }
   },
   "knowsAbout": [
     "VEX IQ Robotics Competition",
@@ -407,6 +416,11 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .creds { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .cred { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; font-weight: 700; font-size: 15px; }
 .cred svg { width: 20px; height: 20px; }
+.cert-badge { margin-top: 22px; display: inline-flex; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
+.cert-badge:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(20,33,61,.10); }
+.cert-badge img { width: 96px; height: 96px; flex: none; }
+.cert-badge b { display: block; font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.2; }
+.cert-badge span { font-size: 14px; font-weight: 700; color: #0a7d6c; }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
@@ -912,13 +926,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             <div class="role">Founder &amp; Head Coach, Shakti Bots</div>
           </div>
         </div>
-        <p class="body">Coach Bhavani brings both an education and a professional career in <strong>electronics and computer science</strong> to every session. That means your child learns from someone who has done real engineering and who believes the most important thing a young engineer can build is character. As a <strong>VEX IQ judge</strong>, Coach Bhavani also knows exactly what judges look for at competitions and helps every team shine. Coach Bhavani leads every team with high standards, lots of encouragement and a belief that every kid can be an engineer.</p>
+        <p class="body">Coach Bhavani brings both an education and a professional career in <strong>electronics and computer science</strong> to every session. That means your child learns from someone who has done real engineering and who believes the most important thing a young engineer can build is character. As a <strong>VEX IQ judge</strong>, Coach Bhavani also knows exactly what judges look for at competitions and helps every team shine. Coach Bhavani is also a <strong>STEM.org Certified™ Master Trainer</strong>. Coach Bhavani leads every team with high standards, lots of encouragement and a belief that every kid can be an engineer.</p>
         <div class="creds">
           <span class="cred t-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>Electronics</span>
           <span class="cred t-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Computer science</span>
           <span class="cred t-mint"><svg><use href="#i-bot"/></svg>VEX IQ coach</span>
           <span class="cred t-sun"><svg><use href="#i-trophy"/></svg>VEX IQ judge</span>
+          <span class="cred t-rose"><svg><use href="#i-check"/></svg>STEM.org Master Trainer</span>
         </div>
+        <a class="cert-badge" href="https://stem.org/blockchain/900002498/" target="_blank" rel="noopener">
+          <img src="images/stem-org-certified.png" width="96" height="96" alt="STEM.org Certified badge">
+          <div><b>STEM.org Certified™<br>Master Trainer</b><span>Verify the credential on STEM.org ↗</span></div>
+        </a>
       </div>
     </div>
   </div>
